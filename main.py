@@ -27,6 +27,7 @@ def main():
                 return
         screen.fill("black")
         player_ship.draw(screen)
+        player_ship.update(dt)
         pygame.display.flip()
 
 
