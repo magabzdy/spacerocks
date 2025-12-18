@@ -12,6 +12,9 @@ def main():
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
     pygame.init()
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    Player.containers = (updatable, drawable)
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     clock = pygame.time.Clock()
     x = SCREEN_WIDTH / 2
@@ -26,8 +29,9 @@ def main():
             if event.type == pygame.QUIT:
                 return
         screen.fill("black")
-        player_ship.draw(screen)
-        player_ship.update(dt)
+        for drawable_object in drawable:
+            drawable_object.draw(screen)
+        updatable.update(dt)
         pygame.display.flip()
 
 
